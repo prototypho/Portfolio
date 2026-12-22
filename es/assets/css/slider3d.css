@@ -34,9 +34,9 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    transform: translate3d(0, 0, 0);
+    display: block;
+    /* backface-visibility ya lo gestiona .item; duplicarlo en el <img> provoca
+       que Chrome no pinte las imágenes que arrancan "de espaldas" */
     outline: 1px solid transparent;
 }
 .banner .content{
