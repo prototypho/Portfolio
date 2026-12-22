@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="de" style="background-color: #0a0a0c;">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JR Developer · Interaktives 3D-Erlebnis</title>
+
+  <!-- Estilos críticos en <head> con paleta corporativa (Negro, Dorado, Plateado y Blanco) para 0% FOUC -->
+  <style id="critical-splash-styles">
+    :root {
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --gold-primary: #d4af37;
+      --gold-bright: #f0c954;
+      --silver-main: #c0c0c0;
+      --silver-light: #e5e7eb;
+      --bg-base: #0a0a0c;
+      --bg-surface: #121215;
+      --text-main: #f8fafc;
+      --text-muted: #c0c0c0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0a0a0c;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    #loading-screen.splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.11) 0%, transparent 52%),
+        radial-gradient(circle at 82% 84%, rgba(192, 192, 192, 0.07) 0%, transparent 48%),
+        linear-gradient(180deg, #0a0a0c 0%, #070709 100%);
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity var(--splash-fade-duration, 0.6s) ease;
+    }
+
+    #loading-screen.splash-screen.is-fading-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-screen__card {
+      position: relative;
+      width: min(490px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      padding: 32px 32px 28px;
+      border-radius: 20px;
+      background: rgba(18, 18, 21, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(229, 231, 235, 0.1);
+    }
+
+    .splash-screen__lang-row {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: -6px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(14, 14, 18, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(192, 192, 192, 0.24);
+    }
+
+    .lang-switcher__sep {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: rgba(192, 192, 192, 0.38);
+      padding: 0 1px;
+      pointer-events: none;
+    }
+
+    .lang-switcher__btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--silver-main);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-switcher__btn.is-active {
+      color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.16);
+      border-color: rgba(212, 175, 55, 0.48);
+    }
+
+    .splash-screen__logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+    }
+
+    .splash-screen__logo-img {
+      display: block;
+      max-width: 180px;
+      max-height: 76px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.22));
+    }
+
+    .splash-screen__logo-placeholder {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--gold-bright);
+    }
+
+    .splash-screen__logo.is-placeholder .splash-screen__logo-img {
+      display: none;
+    }
+
+    .splash-screen__logo.is-placeholder .splash-screen__logo-placeholder {
+      display: inline-flex;
+    }
+
+    .splash-screen__logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      box-shadow: 0 0 10px var(--gold-primary);
+    }
+
+    .splash-screen__title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.8vw, 1.6rem);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+      max-width: 22ch;
+    }
+
+    .splash-screen__progress-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .splash-screen__progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .splash-screen__status {
+      color: var(--silver-main);
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .splash-screen__percent {
+      color: var(--gold-bright);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .splash-screen__bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(192, 192, 192, 0.16);
+      overflow: hidden;
+    }
+
+    .splash-screen__bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9f7e1c 0%, #d4af37 55%, #f0c954 100%);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
+      transition: width 0.22s ease-out;
+    }
+
+    .splash-screen__actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .splash-screen__btn {
+      width: 100%;
+      border-radius: 11px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .splash-screen__btn:disabled {
+      opacity: 0.46;
+      cursor: not-allowed;
+    }
+
+    .splash-screen__btn--primary {
+      padding: 13px 20px;
+      font-size: 0.94rem;
+      letter-spacing: 0.25px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      color: var(--gold-bright);
+    }
+
+    .splash-screen__btn--secondary {
+      width: auto;
+      padding: 7px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--silver-main);
+    }
+
+    .splash-screen__divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(192, 192, 192, 0.2), transparent);
+      margin: 2px 0;
+    }
+
+    .splash-screen__classic-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 192, 192, 0.28);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--silver-light);
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body class="is-preloading" style="margin: 0; background-color: #0a0a0c;">
+  <!-- Pantalla de Precarga / Splash Screen (con estilos críticos en <head> y detección instantánea de idioma) -->
+  <div
+    id="loading-screen"
+    class="splash-screen"
+    style="position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center; padding: 24px;"
+  >
+    <div class="splash-screen__backdrop-glow"></div>
+    <div class="splash-screen__card">
+      <!-- Selector manual discreto DE | EN | ES -->
+      <div class="splash-screen__lang-row">
+        <div class="lang-switcher" role="group" aria-label="Sprache / Language / Idioma" data-role="splash-lang-switcher">
+          <button type="button" class="lang-switcher__btn is-active" data-lang="de">DE</button>
+          <span class="lang-switcher__sep">|</span>
+          <button type="button" class="lang-switcher__btn" data-lang="en">EN</button>
+          <span class="lang-switcher__sep">|</span>
+          <button type="button" class="lang-switcher__btn" data-lang="es">ES</button>
+        </div>
+      </div>
+
+      <!-- Espacio superior para el logo: coloca tu archivo en public/logo.png -->
+      <div class="splash-screen__logo" data-role="logo-wrap">
+        <img
+          src="./logo.png"
+          alt="Logo"
+          class="splash-screen__logo-img"
+          data-role="logo-img"
+          style="max-width: 180px; max-height: 76px; width: auto; height: auto; object-fit: contain;"
+          onerror="this.parentElement.classList.add('is-placeholder')"
+        />
+        <div class="splash-screen__logo-placeholder" data-role="logo-fallback">
+          <span class="splash-screen__logo-dot"></span>
+          <span>LOGO</span>
+        </div>
+      </div>
+
+      <h1 class="splash-screen__title" data-role="headline">
+        Willkommen in der neuen Ära der Websites
+      </h1>
+
+      <div class="splash-screen__progress-block">
+        <div class="splash-screen__progress-meta">
+          <span class="splash-screen__status" data-role="status">3D-Umgebung wird geladen...</span>
+          <span class="splash-screen__percent" data-role="percent">0%</span>
+        </div>
+        <div
+          class="splash-screen__bar-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          data-role="progressbar"
+        >
+          <div class="splash-screen__bar-fill" data-role="bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="splash-screen__actions">
+        <button
+          type="button"
+          class="splash-screen__btn splash-screen__btn--primary"
+          data-role="btn-music"
+          disabled
+        >
+          Wird geladen...
+        </button>
+        <button
+          type="button"
+          class="splash-screen__btn splash-screen__btn--secondary"
+          data-role="btn-silent"
+          disabled
+        >
+          Ohne Musik starten
+        </button>
+
+        <div class="splash-screen__divider"></div>
+
+        <a
+          href="/clasica/index.html"
+          class="splash-screen__classic-link"
+          data-role="link-classic"
+        >
+          Zur klassischen Website →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pre-hidratación síncrona de idioma para evitar parpadeo de texto en ES/EN/DE antes de cargar el módulo JS -->
+  <script>
+    (function () {
+      var lang = 'de';
+      try {
+        var saved = localStorage.getItem('jr_lang');
+        if (saved === 'de' || saved === 'en' || saved === 'es') {
+          lang = saved;
+        } else {
+          var raw = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+          if (raw.indexOf('es') === 0) lang = 'es';
+          else if (raw.indexOf('en') === 0) lang = 'en';
+        }
+      } catch (e) {}
+      document.documentElement.lang = lang;
+      var copy = {
+        de: ['Willkommen in der neuen Ära der Websites', '3D-Umgebung wird geladen...', 'Wird geladen...', 'Ohne Musik starten', 'Zur klassischen Website →'],
+        en: ['Welcome to the new era of websites', 'Loading 3D environment...', 'Loading...', 'Enter without music', 'Go to classic website →'],
+        es: ['Bienvenido a la nueva área de las páginas web', 'Cargando entorno 3D...', 'Cargando...', 'Entrar sin música', 'Ir a la web clásica →']
+      }[lang];
+      var root = document.getElementById('loading-screen');
+      if (root && copy) {
+        var q = function (r) { return root.querySelector('[data-role="' + r + '"]'); };
+        if (q('headline')) q('headline').textContent = copy[0];
+        if (q('status')) q('status').textContent = copy[1];
+        if (q('btn-music')) q('btn-music').textContent = copy[2];
+        if (q('btn-silent')) q('btn-silent').textContent = copy[3];
+        if (q('link-classic')) q('link-classic').textContent = copy[4];
+        var btns = root.querySelectorAll('[data-lang]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', btns[i].getAttribute('data-lang') === lang);
+        }
+      }
+    })();
+  </script>
+
+  <div id="app"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>

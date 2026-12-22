@@ -1,0 +1,230 @@
+{
+  "theme": "standard",
+  "objects": [
+    {
+      "id": "ram_23s5j",
+      "model": "/models/ram.glb",
+      "position": [
+        -14.236,
+        0.9657,
+        -10.7932
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2137,
+        0.1548,
+        0.1424
+      ]
+    },
+    {
+      "id": "pc_cooler_nr1s8",
+      "model": "/models/pc_cooler.glb",
+      "position": [
+        -14.6236,
+        0.6693,
+        -1.2699
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.0743,
+        0.0858,
+        0.0646
+      ]
+    },
+    {
+      "id": "nmve_fy7en",
+      "model": "/models/nmve.glb",
+      "position": [
+        14.5553,
+        1.1831,
+        2.6091
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.2063,
+        0.1424,
+        0.2056
+      ],
+      "interaction": {
+        "label": "Mis Trabajos Realizados",
+        "distance": 5,
+        "panelId": "trabajos_info"
+      }
+    },
+    {
+      "id": "ramen_1jeka",
+      "model": "/models/ramen.glb",
+      "position": [
+        -11.5937,
+        0.9415,
+        10.1978
+      ],
+      "rotation": [
+        -3.1416,
+        1.542,
+        -3.1416
+      ],
+      "scale": [
+        0.0047,
+        0.0069,
+        0.0047
+      ]
+    },
+    {
+      "id": "gpu_6asvm",
+      "model": "/models/gpu.glb",
+      "position": [
+        23.913,
+        0.1061,
+        9.6665
+      ],
+      "rotation": [
+        -0.0029,
+        1.566,
+        0
+      ],
+      "scale": [
+        3.3384,
+        2.4962,
+        1.9273
+      ]
+    },
+    {
+      "id": "escritorio_gamer_f87x6",
+      "model": "/models/escritorio_gamer.glb",
+      "position": [
+        -30.7691,
+        0.7621,
+        6.3789
+      ],
+      "rotation": [
+        2.6417,
+        1.5693,
+        -2.6432
+      ],
+      "scale": [
+        5.491,
+        4.4208,
+        6.0365
+      ],
+      "interaction": {
+        "label": "Web Clásica · Versión 1.0",
+        "distance": 5.6,
+        "panelId": "web_estatica_info"
+      }
+    },
+    {
+      "id": "corsair_power_supply_ltasw",
+      "model": "/models/corsair_power_supply.glb",
+      "position": [
+        -38.1106,
+        -0.0916,
+        16.5993
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        74.4954,
+        65.2587,
+        84.6627
+      ]
+    },
+    {
+      "id": "ramen_vending_machine_h29q4",
+      "model": "/models/ramen_vending_machine.glb",
+      "position": [
+        -11.1751,
+        0.7283,
+        15.3265
+      ],
+      "rotation": [
+        -3.1416,
+        1.5698,
+        -3.1416
+      ],
+      "scale": [
+        1.6818,
+        1.484,
+        2.5611
+      ],
+      "interaction": {
+        "label": "Tecnologías y Lenguajes",
+        "distance": 5.4,
+        "panelId": "tecnologias_info"
+      }
+    },
+    {
+      "id": "watercooler_c0tcu",
+      "model": "/models/watercooler.glb",
+      "position": [
+        -41.3838,
+        0.3251,
+        -5.5082
+      ],
+      "rotation": [
+        0,
+        0.0061,
+        0
+      ],
+      "scale": [
+        2.7237,
+        2.3187,
+        2.6608
+      ]
+    },
+    {
+      "id": "pasa_cables_zpa4c",
+      "model": "/models/pasa_cables.glb",
+      "position": [
+        -26.9518,
+        0.5403,
+        1.3281
+      ],
+      "rotation": [
+        0.093,
+        -1.5556,
+        -3.0233
+      ],
+      "scale": [
+        2.8836,
+        -0.1382,
+        2.5391
+      ]
+    },
+    {
+      "id": "pasa_cables_qfdua",
+      "model": "/models/pasa_cables.glb",
+      "position": [
+        -26.8637,
+        0.6693,
+        -1.9814
+      ],
+      "rotation": [
+        -3.1416,
+        1.5464,
+        -3.1416
+      ],
+      "scale": [
+        3.0101,
+        0.076,
+        2.6126
+      ]
+    }
+  ],
+  "blocks": []
+}
