@@ -1,28 +1,13 @@
 # Portfolio estático (raíz) + experiencia 3D (Vite) compilada en Netlify.
 [build]
-  publish = "."
-  # Compila el proyecto Three.js/Vite -> 3d/dist
-  command = "cd 3d && npm ci && npm run build"
+  publish = "dist-deploy"
+  command = """
+    rm -rf dist-deploy &&
+    mkdir -p dist-deploy/3d &&
+    cp -r assets en es webentwickler-rheinland* card.html favicon.png impressum.html index.html Sitemap.xml dist-deploy/ &&
+    cd 3d && npm ci && npm run build &&
+    cp -r dist/* ../dist-deploy/3d/
+  """
 
 [build.environment]
   NODE_VERSION = "22"
-
-# Sirve el build (3d/dist) en /3d/ en lugar del código fuente de 3d/.
-# force = true es necesario porque 3d/index.html (fuente) existe y si no lo "taparía".
-[[redirects]]
-  from = "/3d"
-  to = "/3d/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/3d/"
-  to = "/3d/dist/index.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/3d/*"
-  to = "/3d/dist/:splat"
-  status = 200
-  force = true
